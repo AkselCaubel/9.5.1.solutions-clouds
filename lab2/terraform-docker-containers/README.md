@@ -6,15 +6,26 @@ Chaque conteneur reçoit un nom et un port qui lui sont propres.
 
 ## Paramètres (variables)
 
-| Variable          | Type   | Défaut         | Description                                                    |
-|-------------------|--------|----------------|----------------------------------------------------------------|
-| `image`           | string | `nginx:latest` | Image Docker à utiliser                                        |
-| `container_count` | number | `1`            | Nombre de conteneurs à créer                                   |
-| `name_prefix`     | string | `nginx`        | Préfixe des noms : `<prefix>-1`, `<prefix>-2`, ...             |
-| `memory`          | number | `256`          | Mémoire maximale par conteneur, en Mo                          |
-| `privileged`      | bool   | `false`        | Lancer les conteneurs en mode privilégié                       |
-| `internal_port`   | number | `80`           | Port écouté dans le conteneur                                  |
-| `start_port`      | number | `3000`         | Premier port sur l'hôte : 3000, puis 3001, 3002, ...           |
+| Variable             | Type   | Défaut         | Description                                                 | Validation                                 |
+|----------------------|--------|----------------|-------------------------------------------------------------|--------------------------------------------|
+| `image`              | string | `nginx:latest` | Image Docker à utiliser                                     | format `nom:tag`, minuscules               |
+| `container_count`    | number | `1`            | Nombre de conteneurs à créer                                | entier, de 1 à 20                          |
+| `name_prefix`        | string | `nginx`        | Préfixe des noms et hostnames : `<prefix>-1`, `<prefix>-2`… | minuscules/chiffres/tirets, 60 car. max    |
+| `memory`             | number | `256`          | Mémoire maximale par conteneur, en Mo                       | entier, de 6 à 4096                        |
+| `privileged`         | bool   | `false`        | Lancer les conteneurs en mode privilégié                    | `true` / `false`                           |
+| `internal_port`      | number | `80`           | Port écouté dans le conteneur                               | entier, de 1 à 65535                       |
+| `start_port`         | number | `3000`         | Premier port sur l'hôte : 3000, puis 3001, 3002, ...        | entier ≥ 1024, dernier port ≤ 65535        |
+| `show_hostname_page` | bool   | `true`         | Page d'accueil affichant le hostname du conteneur           | `true` / `false`                           |
+| `index_html_path`    | string | `/usr/share/nginx/html/index.html` | Page remplacée dans le conteneur        | chemin absolu                              |
+
+Les valeurs invalides sont refusées dès `terraform plan`, avant toute création.
+
+## Page d'accueil avec le hostname (bonus)
+
+Chaque conteneur reçoit un hostname égal à son nom (`hostname` dans `main.tf`).
+Le modèle `index.html.tftpl` est rempli par `templatefile()` puis copié dans le
+conteneur à sa création (bloc `upload`). La page affiche donc
+« Hostname du conteneur : nginx-1 », « nginx-2 », etc.
 
 ## Sorties (outputs)
 

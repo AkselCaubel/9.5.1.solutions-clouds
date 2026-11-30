@@ -7,7 +7,7 @@
 # =============================================================================
 
 terraform {
-  required_version = ">= 1.3"
+  required_version = ">= 1.9" # 1.9 minimum : une validation y compare deux variables
 
   required_providers {
     docker = {

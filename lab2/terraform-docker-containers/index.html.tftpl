@@ -1,0 +1,28 @@
+<!--
+  index.html.tftpl — Modèle (template) de la page d'accueil nginx
+
+  Ce fichier n'est pas du HTML "fini" : c'est un MODÈLE que Terraform remplit
+  avec la fonction templatefile() (voir main.tf).
+  Chaque expression "dollar + accolades" (ex : celle du hostname ci-dessous)
+  est remplacée par une valeur différente pour chaque conteneur.
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>${hostname}</title>
+  <style>
+    body { font-family: sans-serif; max-width: 40em; margin: 4em auto; color: #222; }
+    h1   { font-size: 1.4em; }
+    code { background: #eee; padding: .1em .4em; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Hostname du conteneur : <code>${hostname}</code></h1>
+  <ul>
+    <li>Image : <code>${image}</code></li>
+    <li>Port sur l'hôte : <code>${port}</code></li>
+  </ul>
+  <p>Page générée par Terraform (module terraform-docker-containers).</p>
+</body>
+</html>

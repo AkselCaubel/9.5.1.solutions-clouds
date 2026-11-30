@@ -17,7 +17,7 @@ module "nginx" {
 
   # Option 2 : depuis GitHub, une fois le module poussé sur un dépôt.
   # Remplacer <utilisateur>/<depot> ; `?ref=` fige une version (tag ou branche).
-  # source = "github.com/<utilisateur>/<depot>?ref=v1.0.0"
+  # source = "github.com/AkselCaubel/9.5.1.solutions-clouds//lab2/terraform-docker-containers?ref=master"
   #
   # Si le module est dans un sous-dossier du dépôt, on utilise `//` :
   # source = "github.com/<utilisateur>/<depot>//terraform-docker-containers?ref=main"
@@ -29,4 +29,7 @@ module "nginx" {
   memory          = var.memory
   privileged      = var.privileged
   start_port      = var.start_port
+
+  # Bonus : page d'accueil affichant le hostname de chaque conteneur
+  show_hostname_page = var.show_hostname_page
 }
